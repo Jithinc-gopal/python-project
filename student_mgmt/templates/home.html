@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex flex-column justify-content-center align-items-center" style="min-height: 80vh; gap: 30px;">
+
+    <!-- Welcome Card -->
+    <div class="card shadow-lg p-5 text-center" style="max-width: 600px; border-radius: 15px; background-color: #f8f9fa;">
+        <h1 class="mb-3" style="color: #343a40; font-weight: 700;">Welcome to Student Management System</h1>
+        <p class="mb-4" style="color: #6c757d; font-size: 1.1rem;">
+            Easily manage student records, view profiles, and keep track of admissions and courses.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            {% if user.is_authenticated %}
+                {% if user.student %}
+                    <a href="/student/home/" class="btn btn-success btn-lg px-5 py-3">View Profile</a>
+                {% endif %}
+                <a href="/logout/" class="btn btn-outline-danger btn-lg px-5 py-3">Logout</a>
+            {% else %}
+                <a href="/login/" class="btn btn-primary-custom btn-lg px-5 py-3">Login</a>
+                <a href="/register/" class="btn btn-outline-primary btn-lg px-5 py-3">Register</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row text-center" style="max-width: 900px; gap: 20px;">
+        <div class="col-md-4 p-4 shadow-sm rounded" style="background-color: #ffffff;">
+            <h3 style="color: #343a40;">Manage Students</h3>
+            <p style="color: #6c757d;">Add, edit, or view student details easily.</p>
+        </div>
+        <div class="col-md-4 p-4 shadow-sm rounded" style="background-color: #ffffff;">
+            <h3 style="color: #343a40;">Track Courses</h3>
+            <p style="color: #6c757d;">Monitor courses and year of admission for each student.</p>
+        </div>
+        <div class="col-md-4 p-4 shadow-sm rounded" style="background-color: #ffffff;">
+            <h3 style="color: #343a40;">Secure Login</h3>
+            <p style="color: #6c757d;">Student and Admin accounts with safe authentication.</p>
+        </div>
+    </div>
+
+</div>
+
+<style>
+    /* Card hover effect */
+    .card:hover {
+        transform: translateY(-5px);
+        transition: all 0.3s ease-in-out;
+    }
+
+    /* Buttons */
+    .btn-primary-custom {
+        background-color: #343a40;
+        color: #ffc107;
+        border: 1px solid #ffc107;
+        transition: all 0.3s ease-in-out;
+    }
+    .btn-primary-custom:hover {
+        background-color: #ffc107;
+        color: #343a40;
+    }
+    .btn-outline-primary {
+        color: #343a40;
+        border-color: #343a40;
+        transition: all 0.3s ease-in-out;
+    }
+    .btn-outline-primary:hover {
+        background-color: #343a40;
+        color: #ffc107;
+        border-color: #343a40;
+    }
+    .btn-outline-danger {
+        color: #dc3545;
+        border-color: #dc3545;
+    }
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        color: #ffffff;
+    }
+
+    /* Features cards */
+    .row .col-md-4 {
+        transition: all 0.3s ease-in-out;
+    }
+    .row .col-md-4:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+</style>
+{% endblock %}

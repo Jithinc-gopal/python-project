@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Student Profile</h2>
+
+<div class="card p-4">
+    {% if student.photo %}
+        <img src="{{ student.photo.url }}" alt="Profile Photo" class="img-thumbnail" style="width:150px;">
+    {% else %}
+        <img src="https://via.placeholder.com/150" class="img-thumbnail">
+    {% endif %}
+
+    <h4 class="mt-3">{{ student.full_name }}</h4>
+
+    <p>Email: {{ student.email }}</p>
+    <p>Roll No: {{ student.roll_no }}</p>
+    <p>Course: {{ student.course }}</p>
+    <p>Year of Admission: {{ student.year_of_admission }}</p>
+    <p>DOB: {{ student.date_of_birth }}</p>
+    <p>Gender: {{ student.gender }}</p>
+    <p>Phone: {{ student.phone_number }}</p>
+    <p>Address: {{ student.address }}</p>
+
+    <a href="/student/edit/" class="btn btn-primary mt-3">Edit Profile</a>
+</div>
+
+{% endblock %}
